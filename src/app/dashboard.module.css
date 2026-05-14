@@ -1,0 +1,61 @@
+.dashboardPage {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.dashboardHeader {
+  margin-bottom: var(--space-8);
+}
+
+.welcomeText {
+  font-size: var(--fs-sm);
+  color: var(--primary);
+  margin-bottom: var(--space-1);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.dashboardTitle {
+  font-size: var(--fs-4xl);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin-bottom: var(--space-2);
+  color: var(--text-primary);
+}
+
+.dashboardSubtitle {
+  font-size: var(--fs-lg);
+  color: var(--text-muted);
+  max-width: 700px;
+  line-height: 1.5;
+}
+
+.chartsGrid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: var(--space-7);
+  margin-top: var(--space-7);
+}
+
+.timestamp {
+  margin-top: var(--space-10);
+  text-align: right;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+@media (max-width: 1200px) {
+  .chartsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboardTitle {
+    font-size: var(--fs-3xl);
+  }
+  
+  .dashboardSubtitle {
+    font-size: var(--fs-base);
+  }
+}
