@@ -1,4 +1,4 @@
-# 🚀 Aura Enterprise Engine
+# Aura Enterprise Engine
 
 > Lightning-fast enterprise inventory management dashboard built for Apex Logistics & Retail Solutions.
 
@@ -6,13 +6,14 @@
 ![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-green?style=flat-square&logo=mongodb)
 ![Recharts](https://img.shields.io/badge/Recharts-2.x-blue?style=flat-square)
 
-## 📋 Overview
+## Overview
 
 Aura Engine is a modern, data-dense enterprise dashboard designed to handle **50,000+ SKUs** without performance degradation. It replaces legacy SAP/Excel workflows with a responsive, real-time web interface.
 
-## ✨ Key Features
+## Key Features
 
 ### Enterprise Data Grid
+
 - **Server-Side Pagination** — Only 50 items fetched per page (no DOM crashes)
 - **Debounced Omnisearch** — 500ms debounce prevents API flooding
 - **Advanced Filters** — Category dropdown, stock level slider, price range inputs
@@ -20,27 +21,30 @@ Aura Engine is a modern, data-dense enterprise dashboard designed to handle **50
 - **Sticky Headers** — Column headers stay visible during scroll
 
 ### Analytics Command Center
+
 - **KPI Summary Cards** — Total SKUs, Inventory Value, Low Stock, Out of Stock
 - **Restock Priority Chart** — Top 10 lowest stock items (color-coded bar chart)
 - **Portfolio Distribution** — Inventory valuation by category (donut chart)
 
 ### Export Module
+
 - **CSV Export** — Download currently filtered data as CSV (client-side Blob)
 
 ## 🛠 Tech Stack
 
-| Layer | Technology |
-|---|---|
-| Framework | Next.js 14 (App Router) |
-| Database | MongoDB Atlas |
-| ODM | Mongoose |
-| Charts | Recharts |
-| Styling | Vanilla CSS (CSS Modules) |
-| Seeding | Faker.js |
+| Layer     | Technology                |
+| --------- | ------------------------- |
+| Framework | Next.js 14 (App Router)   |
+| Database  | MongoDB Atlas             |
+| ODM       | Mongoose                  |
+| Charts    | Recharts                  |
+| Styling   | Vanilla CSS (CSS Modules) |
+| Seeding   | Faker.js                  |
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
+
 - Node.js 18+
 - MongoDB Atlas cluster (or local MongoDB)
 
@@ -64,13 +68,13 @@ npm run dev
 
 ### Seed the Database
 
-Click the **"🌱 Seed Database"** button in the top navigation to populate 50,000 products, or trigger it via API:
+Click the **" Seed Database"** button in the top navigation to populate 50,000 products, or trigger it via API:
 
 ```bash
 curl -X POST http://localhost:3000/api/seed
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 src/
@@ -89,23 +93,21 @@ src/
 └── models/                 # Mongoose schemas
 ```
 
-## 📡 API Reference
+## API Reference
 
 ### `GET /api/inventory`
+
 Server-side paginated inventory with search, filters, and sorting.
 
-| Param | Type | Default | Description |
-|---|---|---|---|
-| page | number | 1 | Page number |
-| limit | number | 50 | Items per page |
-| search | string | — | Text search |
-| category | string | — | Category filter |
-| sortBy | string | name | Sort field |
-| sortOrder | string | asc | Sort direction |
+| Param     | Type   | Default | Description     |
+| --------- | ------ | ------- | --------------- |
+| page      | number | 1       | Page number     |
+| limit     | number | 50      | Items per page  |
+| search    | string | —       | Text search     |
+| category  | string | —       | Category filter |
+| sortBy    | string | name    | Sort field      |
+| sortOrder | string | asc     | Sort direction  |
 
 ### `GET /api/analytics`
+
 Aggregated analytics data for the dashboard widgets.
-
-## 📄 License
-
-Proprietary — Prodesk IT © 2026
