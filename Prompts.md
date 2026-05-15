@@ -1,45 +1,130 @@
-# Prompts.md — AI Transparency Log
+# Prompts.md — AI Transparency & Development Log
 
 ## Project: Aura Enterprise Engine
-### Author: Nabin Mahanty | Prodesk IT
+
+### Author: Manisha Kumari | Prodesk IT
 
 ---
 
-## AI Usage Documentation
+## AI-Assisted Development Documentation
 
-This document transparently records all AI-assisted development for this project.
+This document provides a transparent record of AI-assisted contributions used during the development of this project.
 
-### 1. Architecture & Planning
-**Tool Used:** AI Coding Assistant  
-**Purpose:** Initial project architecture design, folder structure planning, and technology stack decisions.  
-**What I Learned:** Chose Next.js App Router over Pages Router for better server component support and API route organization. Selected MongoDB Atlas with Mongoose for its aggregation pipeline capabilities needed for analytics.
+### 1. System Architecture & Project Planning
 
-### 2. MongoDB Aggregation Pipeline
-**Tool Used:** AI Coding Assistant  
-**Purpose:** Designing the aggregation pipeline for the analytics API endpoint.  
-**Prompt Context:** Needed to compute total inventory valuation (price × quantity), category-wise breakdown, and restock priority in a single API call.  
-**What I Learned:** Running multiple aggregation queries with `Promise.all()` is more efficient than a single complex pipeline. The `$group` stage with `$multiply` handles valuation computation elegantly.
+**AI Tool Used:** AI Coding Assistant
+**Objective:** Designing the initial project architecture, defining the folder structure, and selecting the technology stack.
 
-### 3. Debounced Search Hook
-**Tool Used:** AI Coding Assistant  
-**Purpose:** Implementing a React hook for 500ms debounced search to prevent API flooding.  
-**What I Learned:** The `useDebounce` hook uses `setTimeout` inside `useEffect` with proper cleanup to prevent stale closures. The debounced value is consumed by the data-fetching hook, not the input itself.
+**Implementation Details:**
+The planning phase focused on creating a scalable full-stack architecture using the Next.js App Router. The App Router was selected over the traditional Pages Router because of its improved support for Server Components, cleaner API route organization, and better scalability for enterprise applications.
 
-### 4. Server-Side Pagination
-**Tool Used:** AI Coding Assistant  
-**Purpose:** Building paginated API with MongoDB `skip()` and `limit()` with concurrent `countDocuments()`.  
-**What I Learned:** Running `find()` and `countDocuments()` in parallel with `Promise.all()` halves the response time. Added proper input validation and clamping for page/limit params.
+MongoDB Atlas was selected as the primary database solution alongside Mongoose ORM due to its flexible schema model and strong aggregation framework support required for analytics and reporting features.
 
-### 5. CSV Export Module
-**Tool Used:** AI Coding Assistant  
-**Purpose:** Client-side CSV generation using the Blob API.  
-**What I Learned:** Creating a Blob with `text/csv` MIME type and using `URL.createObjectURL()` avoids server round-trips. Proper CSV escaping requires wrapping fields containing commas or quotes in double quotes.
+**Key Learnings:**
 
-### 6. Data Seeding Strategy
-**Tool Used:** AI Coding Assistant  
-**Purpose:** Generating 50,000 realistic product records with Faker.js.  
-**What I Learned:** Batch insertion with `insertMany()` in chunks of 5,000 prevents MongoDB timeout errors. Category-specific product naming makes the demo data feel realistic.
+- App Router simplifies separation between server and client logic.
+- Server Components improve performance by reducing unnecessary client-side rendering.
+- MongoDB aggregation pipelines are highly effective for analytical workloads.
 
 ---
 
-*This log will be updated as development progresses.*
+### 2. Analytics Aggregation Pipeline
+
+**AI Tool Used:** AI Coding Assistant
+**Objective:** Designing optimized MongoDB aggregation queries for analytics endpoints.
+
+**Problem Statement:**
+The analytics module required:
+
+- Total inventory valuation (`price × quantity`)
+- Category-wise inventory statistics
+- Restock priority identification
+- All analytics generated efficiently within API responses
+
+**Implementation Details:**
+The solution used MongoDB aggregation pipelines with `$group`, `$sum`, and `$multiply` operators. Instead of building a single extremely complex pipeline, multiple focused aggregation queries were executed concurrently using `Promise.all()` to improve maintainability and performance.
+
+**Key Learnings:**
+
+- Parallel aggregation queries are often more efficient and easier to maintain than deeply nested pipelines.
+- MongoDB’s `$multiply` operator simplifies valuation calculations directly at the database layer.
+- Aggregation pipelines reduce unnecessary application-side processing.
+
+---
+
+### 3. Debounced Search Optimization
+
+**AI Tool Used:** AI Coding Assistant
+**Objective:** Implementing optimized search functionality using a reusable React debounce hook.
+
+**Implementation Details:**
+A custom `useDebounce` hook was implemented using `useEffect` and `setTimeout` to delay API requests until the user stops typing for 500 milliseconds. Cleanup functions were added to prevent stale updates and unnecessary re-renders.
+
+The debounced value was connected directly to the data-fetching layer instead of the input state itself, reducing API request frequency significantly.
+
+**Key Learnings:**
+
+- Debouncing prevents excessive API calls and improves frontend performance.
+- Proper cleanup inside `useEffect` avoids memory leaks and stale closures.
+- Separating input state from fetch state creates cleaner component architecture.
+
+---
+
+### 4. Server-Side Pagination System
+
+**AI Tool Used:** AI Coding Assistant
+**Objective:** Building scalable server-side pagination for large datasets.
+
+**Implementation Details:**
+Pagination was implemented using MongoDB’s `skip()` and `limit()` methods. To reduce response latency, `find()` and `countDocuments()` operations were executed concurrently using `Promise.all()`.
+
+Additional safeguards included:
+
+- Page number validation
+- Limit clamping
+- Default fallback values
+- Invalid query handling
+
+**Key Learnings:**
+
+- Parallel database operations reduce total API response time.
+- Input validation is critical for preventing performance abuse.
+- Server-side pagination scales significantly better than client-side pagination for large datasets.
+
+---
+
+### 5. CSV Export Functionality
+
+**AI Tool Used:** AI Coding Assistant
+**Objective:** Implementing client-side CSV export without server processing.
+
+**Implementation Details:**
+CSV files were generated directly in the browser using the Blob API and `URL.createObjectURL()`. Special handling was added for escaping commas, quotes, and multiline text to maintain CSV format integrity.
+
+This approach eliminated unnecessary backend processing and reduced server load.
+
+**Key Learnings:**
+
+- Client-side file generation improves scalability by reducing server overhead.
+- Blob APIs provide efficient browser-based file creation.
+- Proper CSV escaping is essential for spreadsheet compatibility.
+
+---
+
+### 6. Large-Scale Data Seeding Strategy
+
+**AI Tool Used:** AI Coding Assistant
+**Objective:** Generating realistic large-scale demo data for testing and analytics.
+
+**Implementation Details:**
+Faker.js was used to generate 50,000 realistic inventory records with category-specific naming conventions. Data insertion was performed using batched `insertMany()` operations in chunks of 5,000 documents to avoid memory spikes and MongoDB timeout issues.
+
+**Key Learnings:**
+
+- Batch insertion significantly improves seeding performance.
+- Large inserts should be chunked to prevent database instability.
+- Realistic demo data improves testing quality and presentation value.
+
+---
+
+_This document will continue to evolve alongside project development and future AI-assisted implementations._
